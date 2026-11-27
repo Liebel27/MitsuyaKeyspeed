@@ -13,10 +13,23 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+
+            // Identitas mahasiswa
+            $table->string('nim', 30)->unique();
+            $table->string('nama_lengkap');
+            $table->string('tempat_lahir', 100);
+            $table->date('tanggal_lahir');
+
+            // Informasi akun
+            $table->string('username', 50)->unique();
+            $table->string('email')->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+
+            // Foto profil
+            $table->string('foto')->nullable();
+
+            // Fitur autentikasi Laravel
             $table->rememberToken();
             $table->timestamps();
         });
@@ -42,8 +55,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };
